@@ -27,7 +27,16 @@ public class ControleurJeu : MonoBehaviour
         EnJeu = false;
         for(int i = 0;i<6; i++)
         {
-            CodePorteSortie += Random.Range(1,10).ToString();
+            if (i != 4)
+            {
+                CodePorteSortie += Random.Range(1,10).ToString();
+            }
+            else
+            {
+                CodePorteSortie += Random.Range(2, 10).ToString();//Pour que le four flash au moins deux fois
+            }
+            
+            
         }
         Debug.Log(CodePorteSortie);
 
