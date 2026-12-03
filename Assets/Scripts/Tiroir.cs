@@ -36,6 +36,9 @@ public class Tiroir : MonoBehaviour, IInteragir
         if(controles == null) { return; }
     }
 
+    /// <summary>
+    /// Joue le son et l'animation pour le tiroir.
+    /// </summary>
     public void Interagir()
     {
         ouvert = !ouvert;

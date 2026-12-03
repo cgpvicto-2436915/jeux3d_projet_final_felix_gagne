@@ -16,6 +16,10 @@ public class LumiereFlash : MonoBehaviour
         StartCoroutine(FlashCoroutine());
     }
 
+    /// <summary>
+    /// Coroutine qui fait la sequence de clignotement de la lumiere a l'infini
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator FlashCoroutine()
     {
         while (true) {
@@ -25,6 +29,11 @@ public class LumiereFlash : MonoBehaviour
 
         }
     }
+    /// <summary>
+    /// Coroutine qui fait clignoter la lumiere le nombre 
+    /// de fois qui représente une partie du code.
+    /// </summary>
+    /// <returns></returns>
 
     private IEnumerator SequenceCoroutine()
     {

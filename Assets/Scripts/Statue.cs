@@ -14,6 +14,10 @@ public class Statue : MonoBehaviour, IInteragir
     {
         ouvert = false;
     }
+
+    /// <summary>
+    /// lance un event que la statue est pencher
+    /// </summary>
     public void Interagir()
     {
         ouvert = !ouvert;

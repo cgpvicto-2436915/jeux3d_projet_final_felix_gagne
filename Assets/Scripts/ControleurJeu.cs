@@ -21,7 +21,9 @@ public class ControleurJeu : MonoBehaviour
     [SerializeField]
     private TextMeshPro texteTemps;
 
-
+    /// <summary>
+    /// genere le code pour la porte finale.
+    /// </summary>
     private void Awake()
     {
         EnJeu = false;
@@ -50,6 +52,9 @@ public class ControleurJeu : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Affiche le temps sur la TV.
+    /// </summary>
     private void Update()
     {
         if (EnJeu)

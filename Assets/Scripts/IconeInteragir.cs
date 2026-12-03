@@ -14,6 +14,9 @@ public class IconeInteragir : MonoBehaviour
         joueur = ControleurJeu.Instance.Joueur.transform;
     }
 
+    /// <summary>
+    /// Affiche l'icone si le joueur est proche
+    /// </summary>
     private void Update()
     {
         float distanceJoueur = Vector3.Distance(this.gameObject.transform.position, joueur.position);

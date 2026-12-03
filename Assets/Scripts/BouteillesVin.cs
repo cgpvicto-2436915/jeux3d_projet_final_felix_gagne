@@ -4,6 +4,11 @@ using UnityEngine;
 public class BouteillesVin : MonoBehaviour
 {
     private List<GameObject> bouteilles;
+
+    /// <summary>
+    /// Genere seulement le bon nombre de bouteille de vin qui 
+    /// correspond au dernier chiffre du code.
+    /// </summary>
     void Start()
     {
         bouteilles = new List<GameObject>();

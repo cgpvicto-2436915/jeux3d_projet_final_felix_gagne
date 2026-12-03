@@ -15,6 +15,10 @@ public class Fin : MonoBehaviour
         uiFin.SetActive(false);
     }
 
+    /// <summary>
+    /// Affiche le temps dans le ui de fin
+    /// </summary>
+    /// <param name="other"></param>
     private void OnTriggerEnter(Collider other)
     {
         ControleurJeu.Instance.Joueur.ModeUi = true;
@@ -27,10 +31,17 @@ public class Fin : MonoBehaviour
         
         texteTemps.text = $"{minutes:00}:{secondes:00}";
     }
+
+    /// <summary>
+    /// Ferme l'application
+    /// </summary>
     public void Quitter()
     {
         Application.Quit();
     }
+    /// <summary>
+    /// Relance le jeu
+    /// </summary>
     public void Rejouer()
     {
         //source : https://stackoverflow.com/questions/65851443/how-do-i-restart-the-scene-that-im-currently-in-through-script-in-unity-2d-so

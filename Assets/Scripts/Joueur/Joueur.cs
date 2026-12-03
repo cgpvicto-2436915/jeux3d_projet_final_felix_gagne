@@ -27,6 +27,7 @@ public class Joueur : MonoBehaviour
     /// Le deplacement actuel
     /// </summary>
     private Vector2 deplacement;
+
     private Rigidbody rb;
 
     /// <summary>
@@ -71,11 +72,18 @@ public class Joueur : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// Lance en event qui dit que la camera doit etre active.
+    /// </summary>
     public void ActiverCamera()
     {
         activerCamera?.Invoke();
         Debug.Log("Activer camera");
     }
+
+    /// <summary>
+    /// Affecte toute les controles du joueur en mode deplacement.
+    /// </summary>
     public void PouvoirBouger()
     {
         //https://gamedevbeginner.com/how-to-lock-hide-the-cursor-in-unity/
@@ -95,6 +103,10 @@ public class Joueur : MonoBehaviour
         actionInteragir.performed += Interagir;
     }
 
+    /// <summary>
+    /// Appel la methode interagir des autres scripts pointés.
+    /// </summary>
+    /// <param name="contexte"></param>
     public void Interagir(InputAction.CallbackContext contexte)
     {
         //Code de raycast inspiré des notes de cours
@@ -123,10 +135,13 @@ public class Joueur : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Annuler les controle de deplacement du joueur.
+    /// </summary>
     public void ArreterPouvoirBouger()
     {
 
-        //https://gamedevbeginner.com/how-to-lock-hide-the-cursor-in-unity/
+        //Source: https://gamedevbeginner.com/how-to-lock-hide-the-cursor-in-unity/
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         deplacement = Vector2.zero;
@@ -144,6 +159,9 @@ public class Joueur : MonoBehaviour
         actionInteragir.performed -= Interagir;
     }
 
+    /// <summary>
+    /// Change la camera du joueur pour la camera de la camera de surveillance
+    /// </summary>
     public void TransformerEnCamera()
     {
         cameraChambre.SetActive(true);
@@ -151,19 +169,28 @@ public class Joueur : MonoBehaviour
 
 
     }
+
+    /// <summary>
+    /// Change la camera de surveillance pour la camera du joueur.
+    /// </summary>
     public void QuitterCamera()
     {
         cameraJoueur.SetActive(true);
         cameraChambre.SetActive(false);
 
     }
-
+    /// <summary>
+    /// Effectue le deplacement
+    /// </summary>
     private void FixedUpdate()
     {
         Deplacer();
         
     }
 
+    /// <summary>
+    /// Gere les états
+    /// </summary>
     private void Update()
     {
         if(etatPrecedent != prochainEtat)
@@ -184,6 +211,7 @@ public class Joueur : MonoBehaviour
         ArreterPouvoirBouger();
 
     }
+
     #region deplacement
     //Inspirer du deplacement de la cible camera dans les notes de cours.
 

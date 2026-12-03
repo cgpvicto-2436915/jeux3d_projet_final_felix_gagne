@@ -46,7 +46,9 @@ public class ClavierCode : MonoBehaviour, IInteragir
         }
     }
 
-
+    /// <summary>
+    /// Affiche le code saisi sur le clavier a code.
+    /// </summary>
     public void AfficherCode()
     {
         if (verrouiller) { return; }
@@ -69,6 +71,10 @@ public class ClavierCode : MonoBehaviour, IInteragir
         texteCode.SetText(codeAfficher);
     }
 
+    /// <summary>
+    /// Ajoute le chiffre au code saisi. 
+    /// </summary>
+    /// <param name="chiffre">le chiffre a ajouter</param>
     public void AjouterChiffre(string chiffre)
     {
         audioBip.time = 0.3f;
@@ -84,6 +90,10 @@ public class ClavierCode : MonoBehaviour, IInteragir
         
         AfficherCode();
     }
+
+    /// <summary>
+    /// Verifie si le code est correct
+    /// </summary>
     public void Valider()
     {
         audioBip.time = 0.3f;
@@ -100,6 +110,12 @@ public class ClavierCode : MonoBehaviour, IInteragir
         }
     }
 
+    /// <summary>
+    /// Affiche une erreur sur le clavier a code.
+    /// Qui flash 3 fois.
+    /// Empeche de pouvoir entrer des données pendant l'erreur.
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator ErreurCoroutine()
     {
         texteCode.color = Color.red;
@@ -116,6 +132,11 @@ public class ClavierCode : MonoBehaviour, IInteragir
         AfficherCode();
     }
 
+    /// <summary>
+    /// Affiche le code en vert, et attend un peu 
+    /// avant de faire la victoire(Ouvrir la porte).
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator SuccesCoroutine()
     {
         texteCode.color = Color.green;
@@ -128,6 +149,9 @@ public class ClavierCode : MonoBehaviour, IInteragir
 
     }
 
+    /// <summary>
+    /// Ferme la fenetre du clavier a code
+    /// </summary>
     public void fermer()
     {
         codeSaisi = "";
@@ -135,6 +159,9 @@ public class ClavierCode : MonoBehaviour, IInteragir
         joueur.ModeUi = false;
     }
 
+    /// <summary>
+    /// Reinitialise le code saisi.
+    /// </summary>
     public void Supprimer()
     {
         audioBip.time = 0.3f;
@@ -145,6 +172,9 @@ public class ClavierCode : MonoBehaviour, IInteragir
         
     }
 
+    /// <summary>
+    /// Ouvre la fenetre du clavier a code.
+    /// </summary>
     public void Interagir()
     {
         ui.gameObject.SetActive(true);

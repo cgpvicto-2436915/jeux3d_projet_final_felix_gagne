@@ -5,6 +5,10 @@ public class NoteAvecCode : MonoBehaviour
 {
     [SerializeField]
     private TextMeshProUGUI texteNote;
+
+    /// <summary>
+    /// Affiche une partie du code sur la note
+    /// </summary>
     private void Start()
     {
         string code = ControleurJeu.Instance.CodePorteSortie;
